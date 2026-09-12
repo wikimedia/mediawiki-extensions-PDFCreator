@@ -86,7 +86,12 @@ class PDFCreatorTemplateHandler extends TextContentHandler {
 	 */
 	public function getActionOverrides() {
 		return [
-			'edit' => EditPDFTemplateAction::class,
+			'edit' => [
+				'class' => EditPDFTemplateAction::class,
+				'services' => [
+					'PDFCreator.Util'
+				],
+			],
 		];
 	}
 
