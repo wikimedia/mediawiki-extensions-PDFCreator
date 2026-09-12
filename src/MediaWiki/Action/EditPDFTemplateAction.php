@@ -4,9 +4,11 @@ namespace MediaWiki\Extension\PDFCreator\MediaWiki\Action;
 
 use MediaWiki\Actions\EditAction;
 use MediaWiki\Content\TextContent;
+use MediaWiki\Context\IContextSource;
 use MediaWiki\Extension\PDFCreator\MediaWiki\Content\PDFCreatorTemplate;
+use MediaWiki\Extension\PDFCreator\PDFCreatorUtil;
 use MediaWiki\Html\Html;
-use MediaWiki\MediaWikiServices;
+use MediaWiki\Page\Article;
 use MediaWiki\Revision\RevisionRecord;
 use OOUI\Element;
 use OOUI\FieldsetLayout;
@@ -19,6 +21,14 @@ use OOUI\Widget;
 use OOUI\WikimediaUITheme;
 
 class EditPDFTemplateAction extends EditAction {
+	public function __construct(
+		Article $article,
+		IContextSource $context,
+		private readonly PDFCreatorUtil $util,
+	) {
+		parent::__construct( $article, $context );
+	}
+
 	/**
 	 * @return void
 	 * @throws Exception
