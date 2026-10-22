@@ -17,12 +17,16 @@ ext.pdfcreator.ui.dialog.DuplicateDialog = function ( cfg ) {
 OO.inheritClass( ext.pdfcreator.ui.dialog.DuplicateDialog, OO.ui.ProcessDialog );
 
 ext.pdfcreator.ui.dialog.DuplicateDialog.static.name = 'PDFDuplicateDialog';
-ext.pdfcreator.ui.dialog.DuplicateDialog.static.title = mw.message( 'pdfcreator-template-duplicate-dlg-title' ).text();
+ext.pdfcreator.ui.dialog.DuplicateDialog.static.title = mw.message(
+	'pdfcreator-template-duplicate-dlg-title'
+).text();
 ext.pdfcreator.ui.dialog.DuplicateDialog.static.size = 'medium';
 ext.pdfcreator.ui.dialog.DuplicateDialog.static.actions = [
 	{
 		action: 'duplicate',
-		label: mw.message( 'pdfcreator-template-duplicate-dlg-action-copy' ).text(),
+		label: mw.message(
+			'pdfcreator-template-duplicate-dlg-action-copy'
+		).text(),
 		flags: [ 'primary', 'progressive' ]
 	},
 	{
@@ -84,7 +88,12 @@ ext.pdfcreator.ui.dialog.DuplicateDialog.prototype.getActionProcess = function (
 							this.actions.setAbilities( { duplicate: false } );
 							dfd.resolve();
 						} else {
-							dfd.reject( [ new OO.ui.Error( String( error ), { recoverable: false } ) ] );
+							dfd.reject( [
+								new OO.ui.Error(
+									String( error ),
+									{ recoverable: false }
+								)
+							] );
 						}
 					} );
 					return dfd.promise();
@@ -171,7 +180,11 @@ ext.pdfcreator.ui.dialog.DuplicateDialog.prototype.checkTitle = function () {
 					deferred.resolve();
 				} else {
 					this.titleInput.setValidityFlag( false );
-					this.titleInputField.setErrors( [ mw.message( 'pdfcreator-template-dlg-template-name-error-label' ).text() ] );
+					this.titleInputField.setErrors( [
+						mw.message(
+							'pdfcreator-template-dlg-template-name-error-label'
+						).text()
+					] );
 					this.updateSize();
 					deferred.reject( 'exists' );
 				}

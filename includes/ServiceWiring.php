@@ -17,6 +17,15 @@ use MediaWiki\Extension\PDFCreator\Factory\PageSpecFactory;
 use MediaWiki\Extension\PDFCreator\Factory\StyleBlocksFactory;
 use MediaWiki\Extension\PDFCreator\Factory\StylesheetsFactory;
 use MediaWiki\Extension\PDFCreator\Factory\TemplateProviderFactory;
+use MediaWiki\Extension\PDFCreator\NamespaceExport\ExportStore;
+use MediaWiki\Extension\PDFCreator\NamespaceExport\IDocumentGrouper;
+use MediaWiki\Extension\PDFCreator\NamespaceExport\INamespaceExportSourceProvider;
+use MediaWiki\Extension\PDFCreator\NamespaceExport\INamespaceExportStorageDirectoryResolver;
+use MediaWiki\Extension\PDFCreator\NamespaceExport\IPagePreparer;
+use MediaWiki\Extension\PDFCreator\NamespaceExport\NamespaceExportSources;
+use MediaWiki\Extension\PDFCreator\NamespaceExport\PageCollector;
+use MediaWiki\Extension\PDFCreator\NamespaceExport\Processor;
+use MediaWiki\Extension\PDFCreator\NamespaceExportService;
 use MediaWiki\Extension\PDFCreator\PDFCreator;
 use MediaWiki\Extension\PDFCreator\PDFCreatorUtil;
 use MediaWiki\Extension\PDFCreator\Utility\ExportHtmlBuilder;
@@ -26,8 +35,69 @@ use MediaWiki\Extension\PDFCreator\Utility\TemplateValueExtractor;
 use MediaWiki\Extension\PDFCreator\Utility\TemplateValueInsertor;
 use MediaWiki\Extension\PDFCreator\Utility\WikiTemplateParser;
 use MediaWiki\MediaWikiServices;
+use MediaWiki\Registration\ExtensionRegistry;
 
 return [
+	'PDFCreator.NamespaceExportStore' => static function ( MediaWikiServices $services ): ExportStore {
+		$config = $services->getMainConfig();
+		$uploadDirectory = $config->get( 'UploadDirectory' );
+		$directory = $uploadDirectory . '/cache/PDFCreator';
+		$specs = ExtensionRegistry::getInstance()->getAttribute(
+			'PDFCreatorNamespaceExportStorageDirectoryResolvers'
+		) ?? [];
+		foreach ( $specs as $spec ) {
+			$resolver = $services->getObjectFactory()->createObject( $spec,
+				[ 'assertClass' => INamespaceExportStorageDirectoryResolver::class ] );
+			$directory = $resolver->resolveDirectory( $directory );
+		}
+		return new ExportStore( $directory,
+			[ MW_INSTALL_PATH, $_SERVER['DOCUMENT_ROOT'] ?? '' ] );
+	},
+	'PDFCreator.NamespaceExportPageCollector' => static function ( MediaWikiServices $services ): PageCollector {
+		return new PageCollector( $services->getConnectionProvider(), $services->getNamespaceInfo(),
+			$services->getTitleFactory() );
+	},
+	'PDFCreator.NamespaceExportGrouper' => static function ( MediaWikiServices $services ): IDocumentGrouper {
+		$name = $services->getMainConfig()->get( 'PDFCreatorNamespaceExportGrouper' );
+		$registry = ExtensionRegistry::getInstance()->getAttribute( 'PDFCreatorNamespaceExportGrouper' ) ?? [];
+		if ( !isset( $registry[$name] ) ) {
+			throw new \RuntimeException( "No namespace export grouper registered as '$name'." );
+		}
+		return $services->getObjectFactory()->createObject(
+			$registry[$name],
+			[ 'assertClass' => IDocumentGrouper::class ]
+		);
+	},
+	'PDFCreator.NamespaceExportPagePreparers' => static function ( MediaWikiServices $services ): array {
+		$specs = ExtensionRegistry::getInstance()->getAttribute( 'PDFCreatorNamespaceExportPagePreparers' ) ?? [];
+		$preparers = [];
+		foreach ( $specs as $spec ) {
+			$preparers[] = $services->getObjectFactory()->createObject( $spec,
+				[ 'assertClass' => IPagePreparer::class ] );
+		}
+		return $preparers;
+	},
+	'PDFCreator.NamespaceExportSources' => static function ( MediaWikiServices $services ): NamespaceExportSources {
+		$specs = ExtensionRegistry::getInstance()->getAttribute( 'PDFCreatorNamespaceExportSourceProviders' ) ?? [];
+		$providers = [];
+		foreach ( $specs as $spec ) {
+			$providers[] = $services->getObjectFactory()->createObject( $spec,
+				[ 'assertClass' => INamespaceExportSourceProvider::class ] );
+		}
+		return new NamespaceExportSources( $services->getMainConfig(), $providers );
+	},
+	'PDFCreator.NamespaceExportProcessor' => static function ( MediaWikiServices $services ): Processor {
+		return new Processor( $services->getService( 'PDFCreator.NamespaceExportStore' ),
+			$services->getService( 'PDFCreator' ), $services->getTitleFactory(), $services->getUserFactory(),
+			$services->getPermissionManager(), $services->getRedirectLookup(),
+			$services->getService( 'PDFCreator.NamespaceExportPagePreparers' ) );
+	},
+	'PDFCreator.NamespaceExportService' => static function ( MediaWikiServices $services ): NamespaceExportService {
+		return new NamespaceExportService( $services->getService( 'PDFCreator.NamespaceExportStore' ),
+			$services->getService( 'PDFCreator.NamespaceExportPageCollector' ),
+			$services->getService( 'PDFCreator.NamespaceExportGrouper' ), $services->getService( 'ProcessManager' ),
+			$services->getMainConfig(), $services->getContentLanguage() );
+	},
 	'PDFCreator.ExportSpecificationFactory' => static function (
 		MediaWikiServices $services ): ExportSpecificationFactory
 	{

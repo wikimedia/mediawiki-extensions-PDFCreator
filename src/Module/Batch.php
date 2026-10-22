@@ -353,7 +353,9 @@ class Batch implements IExportModule, LoggerAwareInterface {
 		}
 
 		$redirectTarget = $this->redirectLookup->getRedirectTarget( $title );
-		if ( $redirectTarget instanceof LinkTarget ) {
+		if ( $redirectTarget instanceof LinkTarget &&
+			!BoolValueGet::from( $this->specification?->getOptions()['no-redirect'] ?? false )
+		) {
 			$title = $this->titleFactory->newFromLinkTarget( $redirectTarget );
 		}
 

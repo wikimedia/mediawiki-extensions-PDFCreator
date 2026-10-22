@@ -1,0 +1,122 @@
+.pdfcreator-namespace-exports {
+	padding-top: 1em;
+}
+
+.pdfcreator-namespace-exports-toolbar {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	margin-bottom: 1em;
+}
+
+.pdfcreator-namespace-exports-toolbar-actions,
+.pdfcreator-namespace-exports-toolbar-filters {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	margin: 0 0 0.5em 0;
+}
+
+.pdfcreator-namespace-exports-toolbar-actions > *,
+.pdfcreator-namespace-exports-toolbar-filters > * {
+	margin: 0 0.5em 0.5em 0;
+}
+
+.pdfcreator-namespace-exports-feedback {
+	margin-bottom: 0.75em;
+}
+
+.pdfcreator-namespace-exports-feedback-error {
+	color: #b32424;
+}
+
+.pdfcreator-namespace-exports-table-wrap {
+	overflow-x: auto;
+}
+
+.pdfcreator-namespace-exports-table {
+	border-collapse: collapse;
+	min-width: 48em;
+	width: 100%;
+}
+
+.pdfcreator-namespace-exports-caption {
+	clip: rect( 0, 0, 0, 0 );
+	clip-path: inset( 50% );
+	height: 1px;
+	overflow: hidden;
+	position: absolute;
+	white-space: nowrap;
+	width: 1px;
+}
+
+.pdfcreator-namespace-exports-table th,
+.pdfcreator-namespace-exports-table td {
+	border-bottom: 1px solid #a2a9b1;
+	padding: 0.75em;
+	text-align: left;
+	vertical-align: top;
+}
+
+.pdfcreator-namespace-exports-table th {
+	background: #f8f9fa;
+}
+
+.pdfcreator-namespace-exports-table-single-source .pdfcreator-namespace-exports-source-column {
+	display: none;
+}
+
+.pdfcreator-namespace-exports-name {
+	font-weight: 600;
+}
+
+.pdfcreator-namespace-exports-status {
+	color: #54595d;
+	font-size: 0.9em;
+	margin-top: 0.25em;
+}
+
+.pdfcreator-namespace-exports-row-failed .pdfcreator-namespace-exports-state {
+	color: #b32424;
+	font-weight: 600;
+}
+
+.pdfcreator-namespace-exports-row-completed .pdfcreator-namespace-exports-state {
+	color: #14866d;
+	font-weight: 600;
+}
+
+.pdfcreator-namespace-exports-actions {
+	min-width: 14em;
+}
+
+.pdfcreator-namespace-exports-table th:first-child,
+.pdfcreator-namespace-exports-table td:first-child {
+	text-align: center;
+	width: 2.5em;
+}
+
+.pdfcreator-namespace-exports-actions .oo-ui-buttonElement {
+	margin: 0 0.35em 0.35em 0;
+}
+
+.pdfcreator-namespace-exports-empty {
+	color: #54595d;
+	text-align: center;
+}
+
+.pdfcreator-namespace-exports-toolbar-filters .oojsplus-ExternalFilter .oojsplus-data-gridWidget-filter-section .oojsplus-data-sorter-item,
+.pdfcreator-namespace-exports-toolbar-filters .oojsplus-ExternalFilter .oojsplus-data-gridWidget-filter-section .oojsplus-data-filter-item {
+	padding-bottom: 0;
+}
+
+.pdfcreator-namespace-exports-toolbar-filters .oojsplus-ExternalFilter .oojsplus-data-gridWidget-filter-section .oojsplus-data-sorter-item .oo-ui-buttonElement-button,
+.pdfcreator-namespace-exports-toolbar-filters .oojsplus-ExternalFilter .oojsplus-data-gridWidget-filter-section .oojsplus-data-filter-item .oo-ui-buttonElement-button {
+	height: 100%;
+}
+
+@media ( max-width: 640px ) {
+	.pdfcreator-namespace-exports-toolbar {
+		align-items: flex-start;
+	}
+}

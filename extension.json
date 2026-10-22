@@ -78,6 +78,11 @@
 					"services": [ "MainConfig", "PDFCreator.Util", "RevisionLookup", "TitleFactory", "RepoGroup" ]
 				}
 			},
+			"NamespaceExportGrouper": {
+				"single-page": {
+					"class": "MediaWiki\\Extension\\PDFCreator\\NamespaceExport\\SinglePageGrouper"
+				}
+			},
 			"BackendProvider": {
 				"open-html-2-pdf": {
 					"class": "MediaWiki\\Extension\\PDFCreator\\Backend\\OpenHtml2Pdf",
@@ -181,8 +186,15 @@
 			]
 		},
 		"BlueSpiceFoundation": {
+			"PermissionRegistry": {
+				"pdfcreator-export-namespaces": {
+					"type": "global",
+					"roles": [ "admin" ]
+				}
+			},
 			"ConfigDefinitionRegistry": {
 				"PDFCreatorDefaultTemplate": "\\MediaWiki\\Extension\\PDFCreator\\ConfigDefinition\\DefaultPDFTemplate::getInstance",
+				"PDFCreatorNamespaceExportTemplate": "\\MediaWiki\\Extension\\PDFCreator\\ConfigDefinition\\NamespaceExportTemplate::getInstance",
 				"PDFCreatorCoverbackground": "\\MediaWiki\\Extension\\PDFCreator\\ConfigDefinition\\Coverbackground::getInstance"
 			}
 		},
@@ -211,12 +223,17 @@
 		"MediaWiki\\Extension\\PDFCreator\\Tests\\Integration\\": "tests/phpunit/integration/"
 	},
 	"ExtensionMessagesFiles": {
-		"PDFTemplatesOverviewAlias": "languages/SpecialPDFTemplatesOverview.alias.php"
+		"PDFTemplatesOverviewAlias": "languages/SpecialPDFTemplatesOverview.alias.php",
+		"NamespaceExportAdminAlias": "languages/SpecialNamespaceExportAdmin.alias.php"
 	},
 	"SpecialPages": {
 		"PDFTemplatesOverview": {
 			"class": "\\MediaWiki\\Extension\\PDFCreator\\MediaWiki\\Special\\PDFTemplatesOverview",
 			"services": [ "PermissionManager", "TitleFactory" ]
+		},
+		"NamespaceExportAdmin": {
+			"class": "\\MediaWiki\\Extension\\PDFCreator\\MediaWiki\\Special\\NamespaceExportAdministration",
+			"services": [ "MainConfig" ]
 		}
 	},
 	"ResourceModules": {
@@ -413,6 +430,69 @@
 				"ext.oOJSPlus.data"
 			]
 		},
+		"ext.pdfcreator.namespace-export-admin": {
+			"scripts": [
+				"ext.pdfcreator.namespaceExportAdmin.js"
+			],
+			"styles": [
+				"styles/pdfcreator.namespace-export-admin.css"
+			],
+			"messages": [
+				"pdfcreator-namespace-export-toolbar-new",
+				"pdfcreator-namespace-export-toolbar-select-all",
+				"pdfcreator-namespace-export-toolbar-clear-selection",
+				"pdfcreator-namespace-export-toolbar-delete-selected",
+				"pdfcreator-namespace-export-confirm-delete-selected",
+				"pdfcreator-namespace-export-delete-selected-success",
+				"pdfcreator-namespace-export-delete-selected-errors",
+				"pdfcreator-namespace-export-dialog-title",
+				"pdfcreator-namespace-export-dialog-wiki",
+				"pdfcreator-namespace-export-source-origin-error",
+				"pdfcreator-namespace-export-dialog-namespaces",
+				"pdfcreator-namespace-export-dialog-all-namespaces",
+				"pdfcreator-namespace-export-dialog-start",
+				"pdfcreator-namespace-export-column-select",
+				"pdfcreator-namespace-export-column-source",
+				"pdfcreator-namespace-export-column-name",
+				"pdfcreator-namespace-export-column-created",
+				"pdfcreator-namespace-export-column-actions",
+				"pdfcreator-namespace-export-table-caption",
+				"pdfcreator-namespace-export-select-row",
+				"pdfcreator-namespace-export-filter-name-label",
+				"pdfcreator-namespace-export-filter-created-date",
+				"pdfcreator-namespace-export-empty-list",
+				"pdfcreator-namespace-export-no-matches",
+				"pdfcreator-namespace-export-request-error",
+				"pdfcreator-namespace-export-state-queued",
+				"pdfcreator-namespace-export-state-running",
+				"pdfcreator-namespace-export-state-cancelling",
+				"pdfcreator-namespace-export-state-ready",
+				"pdfcreator-namespace-export-state-completed",
+				"pdfcreator-namespace-export-state-partially-completed",
+				"pdfcreator-namespace-export-state-failed",
+				"pdfcreator-namespace-export-state-cancelled",
+				"pdfcreator-namespace-export-progress",
+				"pdfcreator-namespace-export-cancel-aria",
+				"pdfcreator-namespace-export-delete-aria",
+				"pdfcreator-namespace-export-log-aria",
+				"pdfcreator-namespace-export-download-aria",
+				"pdfcreator-namespace-export-confirm-cancel",
+				"pdfcreator-namespace-export-confirm-delete",
+				"pdfcreator-namespace-export-fallback-name",
+				"pdfcreator-namespace-export-empty-completed"
+			],
+			"dependencies": [
+				"mediawiki.api",
+				"ext.oOJSPlus.data",
+				"oojs-ui-core",
+				"oojs-ui-widgets",
+				"oojs-ui-windows",
+				"oojs-ui.styles.icons-editing-core",
+				"oojs-ui.styles.icons-content",
+				"oojs-ui.styles.icons-interactions",
+				"oojs-ui.styles.icons-moderation"
+			]
+		},
 		"ext.pdfcreator.template.edit": {
 			"packageFiles": [
 				"ext.pdfcreator.template.edit.js"
@@ -558,7 +638,91 @@
 			"class": "\\MediaWiki\\Extension\\PDFCreator\\MediaWiki\\ContentHandler\\PDFCreatorTemplateHandler"
 		}
 	},
+	"AvailableRights": [
+		"pdfcreator-export-namespaces"
+	],
+	"GroupPermissions": {
+		"sysop": {
+			"pdfcreator-export-namespaces": true
+		}
+	},
 	"RestRoutes": [
+		{
+			"method": "GET",
+			"path": "/pdfcreator/export-sources",
+			"class": "MediaWiki\\Extension\\PDFCreator\\Rest\\NamespaceExportSourceReadHandler",
+			"services": [ "PDFCreator.NamespaceExportService", "PDFCreator.NamespaceExportSources" ]
+		},
+		{
+			"method": "POST",
+			"path": "/pdfcreator/exports",
+			"class": "MediaWiki\\Extension\\PDFCreator\\Rest\\NamespaceExportWriteHandler",
+			"services": [ "PDFCreator.NamespaceExportService", "NamespaceInfo" ],
+			"args": [ "start" ]
+		},
+		{
+			"method": "GET",
+			"path": "/pdfcreator/exports",
+			"class": "MediaWiki\\Extension\\PDFCreator\\Rest\\NamespaceExportReadHandler",
+			"services": [ "PDFCreator.NamespaceExportService" ],
+			"args": [ "list" ]
+		},
+		{
+			"method": "GET",
+			"path": "/pdfcreator/exports/{exportId}",
+			"class": "MediaWiki\\Extension\\PDFCreator\\Rest\\NamespaceExportReadHandler",
+			"services": [ "PDFCreator.NamespaceExportService" ],
+			"args": [ "status" ]
+		},
+		{
+			"method": "GET",
+			"path": "/pdfcreator/exports/{exportId}/files/{fileId}",
+			"class": "MediaWiki\\Extension\\PDFCreator\\Rest\\NamespaceExportReadHandler",
+			"services": [ "PDFCreator.NamespaceExportService" ],
+			"args": [ "archive" ]
+		},
+		{
+			"method": "GET",
+			"path": "/pdfcreator/exports/{exportId}/log",
+			"class": "MediaWiki\\Extension\\PDFCreator\\Rest\\NamespaceExportReadHandler",
+			"services": [ "PDFCreator.NamespaceExportService" ],
+			"args": [ "log" ]
+		},
+		{
+			"method": "GET",
+			"path": "/pdfcreator/exports/{exportId}/namespaces/{namespaceId}/log",
+			"class": "MediaWiki\\Extension\\PDFCreator\\Rest\\NamespaceExportReadHandler",
+			"services": [ "PDFCreator.NamespaceExportService" ],
+			"args": [ "namespace-log" ]
+		},
+		{
+			"method": "POST",
+			"path": "/pdfcreator/exports/{exportId}/cancel",
+			"class": "MediaWiki\\Extension\\PDFCreator\\Rest\\NamespaceExportWriteHandler",
+			"services": [ "PDFCreator.NamespaceExportService", "NamespaceInfo" ],
+			"args": [ "cancel" ]
+		},
+		{
+			"method": "DELETE",
+			"path": "/pdfcreator/exports/{exportId}",
+			"class": "MediaWiki\\Extension\\PDFCreator\\Rest\\NamespaceExportWriteHandler",
+			"services": [ "PDFCreator.NamespaceExportService", "NamespaceInfo" ],
+			"args": [ "delete" ]
+		},
+		{
+			"method": "POST",
+			"path": "/pdfcreator/exports/{exportId}/namespaces/{namespaceId}/cancel",
+			"class": "MediaWiki\\Extension\\PDFCreator\\Rest\\NamespaceExportWriteHandler",
+			"services": [ "PDFCreator.NamespaceExportService", "NamespaceInfo" ],
+			"args": [ "cancel-namespace" ]
+		},
+		{
+			"method": "DELETE",
+			"path": "/pdfcreator/exports/{exportId}/namespaces/{namespaceId}",
+			"class": "MediaWiki\\Extension\\PDFCreator\\Rest\\NamespaceExportWriteHandler",
+			"services": [ "PDFCreator.NamespaceExportService", "NamespaceInfo" ],
+			"args": [ "delete-namespace" ]
+		},
 		{
 			"method": "GET",
 			"path": "/pdfcreator/getrelevantmodes/{pageid}",
@@ -604,6 +768,16 @@
 		}
 	],
 	"config": {
+		"PDFCreatorEnableNamespaceExport": {
+			"value": false
+		},
+		"PDFCreatorNamespaceExportRetries": {
+			"value": 0,
+			"description": "Additional retries for transient namespace PDF rendering failures."
+		},
+		"PDFCreatorNamespaceExportGrouper": {
+			"value": "single-page"
+		},
 		"PDFCreatorBackend": {
 			"value": "open-html-2-pdf"
 		},
@@ -627,6 +801,11 @@
 		},
 		"PDFCreatorDefaultTemplate": {
 			"value": "StandardPDF"
+		},
+		"PDFCreatorNamespaceExportTemplate": {
+			"value": "StandardPDF",
+			"descriptionmsg": "pdfcreator-config-namespace-export-template",
+			"public": true
 		},
 		"PDFCreatorCoverbackground": {
 			"value": ""

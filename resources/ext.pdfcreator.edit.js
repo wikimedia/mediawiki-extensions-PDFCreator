@@ -80,7 +80,8 @@ ext.pdfcreator = {
 		const mode = textarea.data( 'editor' );
 
 		textarea.css( 'display', 'none' );
-		ace.config.set( 'basePath', mw.config.get( 'wgScriptPath' ) + '/extensions/CodeEditor/modules/lib/ace/' ); // eslint-disable-line no-undef
+		ace.config.set( 'basePath', mw.config.get( 'wgScriptPath' ) + // eslint-disable-line no-undef
+			'/extensions/CodeEditor/modules/lib/ace/' );
 		const editor = ace.edit( editDiv[ 0 ] ); // eslint-disable-line no-undef
 		editor.getSession().setValue( textarea.val() );
 		editor.getSession().setMode( 'ace/mode/' + mode );
@@ -210,11 +211,16 @@ ext.pdfcreator = {
 
 		errors.forEach( ( error ) => {
 			const type = error.editor.split( '_' )[ 2 ];
-			const tabName = mw.message( 'pdfcreator-tab-panel-' + type + '-label' ).text(); // eslint-disable-line mediawiki/msg-doc
+			const tabName = mw.message( // eslint-disable-line mediawiki/msg-doc
+				'pdfcreator-tab-panel-' + type + '-label'
+			).text();
 
 			// Note: error.row + 1 necessary to match line numbers
 			const errorLine = error.row + 1;
-			const msg = mw.message( 'pdfcreator-editor-error-label', tabName, errorLine, error.text ).text();
+			const msg = mw.message( // eslint-disable-line mediawiki/msg-doc
+				'pdfcreator-editor-error-label', tabName, errorLine,
+				error.text
+			).text();
 			const msgWidget = new OO.ui.MessageWidget( {
 				type: error.type,
 				label: new OO.ui.HtmlSnippet( msg )
