@@ -27,7 +27,8 @@ ext.pdfcreator.ui.dialog.EditDialog = function ( cfg ) {
 OO.inheritClass( ext.pdfcreator.ui.dialog.EditDialog, OO.ui.ProcessDialog );
 
 ext.pdfcreator.ui.dialog.EditDialog.static.name = 'PDFEditDialog';
-ext.pdfcreator.ui.dialog.EditDialog.static.title = mw.message( 'pdfcreator-template-edit-dlg-title-create' ).text();
+ext.pdfcreator.ui.dialog.EditDialog.static.title =
+	mw.message( 'pdfcreator-template-edit-dlg-title-create' ).text();
 ext.pdfcreator.ui.dialog.EditDialog.static.size = 'large';
 ext.pdfcreator.ui.dialog.EditDialog.static.actions = [
 	{
@@ -367,7 +368,9 @@ ext.pdfcreator.ui.dialog.EditDialog.prototype.getErrorMsg = function ( result ) 
 	} else if ( 'duplicate' in warnings ) {
 		errorMessage = 'duplicate';
 	} else if ( 'duplicate-archive' in warnings ) {
-		errorMessage = mw.message( 'pdfcreator-template-edit-dlg-upload-error-duplicate', upload.filename ).plain();
+		errorMessage = mw.message(
+			'pdfcreator-template-edit-dlg-upload-error-duplicate', upload.filename
+		).plain();
 	}
 	return errorMessage;
 };

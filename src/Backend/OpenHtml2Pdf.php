@@ -10,6 +10,7 @@ use MediaWiki\Extension\PDFCreator\Utility\ExportResources;
 use MediaWiki\Logger\LoggerFactory;
 use Psr\Log\LoggerAwareInterface;
 use Psr\Log\LoggerInterface;
+use RuntimeException;
 
 class OpenHtml2Pdf implements IExportBackend, LoggerAwareInterface {
 
@@ -79,10 +80,12 @@ class OpenHtml2Pdf implements IExportBackend, LoggerAwareInterface {
 		$tmpHtmlFilename = "{$this->workspaceDirectory}/{$token}.html";
 		file_put_contents( $tmpHtmlFilename, $resources->getHtml() );
 
-		$this->doUpload( $token, [ $tmpHtmlFilename ] );
-
-		if ( !$debug ) {
-			unlink( $tmpHtmlFilename );
+		try {
+			$this->doUpload( $token, [ $tmpHtmlFilename ] );
+		} finally {
+			if ( !$debug ) {
+				unlink( $tmpHtmlFilename );
+			}
 		}
 
 		$postData = $this->getInitialRendererPostData( $token, $debug );
@@ -92,9 +95,12 @@ class OpenHtml2Pdf implements IExportBackend, LoggerAwareInterface {
 		] );
 		$status = $response->getStatusCode();
 		if ( $status !== 200 ) {
-			echo "Failed to create PDF\n";
+			throw new RuntimeException( "PDF renderer returned HTTP $status instead of HTTP 200." );
 		}
-		$body = $response->getBody();
+		$body = (string)$response->getBody();
+		if ( $body === '' ) {
+			throw new RuntimeException( 'PDF renderer returned an empty response (HTTP 200).' );
+		}
 
 		return $body;
 	}
@@ -185,11 +191,12 @@ class OpenHtml2Pdf implements IExportBackend, LoggerAwareInterface {
 		] );
 		$body = $response->getBody();
 		$json = json_decode( $body, true );
-		if ( $json['success'] !== true ) {
+		if ( !is_array( $json ) || ( $json['success'] ?? false ) !== true ) {
 			$this->logger->error( "Failed to upload $type" );
-		} else {
-			$this->logger->info( "Uploaded successfully $type" );
+			throw new RuntimeException( 'PDF renderer rejected asset upload for ' . $type .
+				' (HTTP ' . $response->getStatusCode() . ').' );
 		}
+		$this->logger->info( "Uploaded successfully $type" );
 
 		$this->logger->debug( json_encode( $json, JSON_PRETTY_PRINT ) );
 	}
