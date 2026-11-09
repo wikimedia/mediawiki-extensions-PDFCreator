@@ -16,3 +16,11 @@
 .pdfcreator-no-edit-dlg-table {
 	margin: 10px;
 }
+
+.pdfcreator-delete-dlg .oo-ui-window-body {
+	overflow: hidden;
+}
+
+.pdfcreator-delete-dlg .oo-ui-labelWidget {
+	overflow-wrap: anywhere;
+}
