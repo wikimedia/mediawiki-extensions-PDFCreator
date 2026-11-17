@@ -1,10 +1,4 @@
-/*
-This file contains parts of BlueSpiceFoundation/resources/bluespice/bluespice.css
-The correct way would be to have it included using the
-'BSUEModulePDFBeforeAddingStyleBlocks' hook within the BSF but this seems to be
-a little too much overhead at the moment. We've got things like 'geshi-php.css'
-in this place anyways.
-*/
+/* This file contains parts of BlueSpiceFoundation/resources/bluespice/bluespice.css */
 
 .bluebox,
 .box-blue {
