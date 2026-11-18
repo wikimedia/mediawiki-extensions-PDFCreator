@@ -62,7 +62,9 @@ class AddDefaultPDFTemplates extends LoggedUpdateMaintenance {
 
 		$title = $titleFactory->newFromText( 'PDFCreator/StandardPDF', NS_MEDIAWIKI );
 		$wikiPage = $wikiPageFactory->newFromTitle( $title );
-		$updater = $wikiPage->newPageUpdater( $this->getMaintenanceUser() );
+		$updater = $wikiPage->newPageUpdater(
+			User::newSystemUser( User::MAINTENANCE_SCRIPT_USER, [ 'steal' => true ] )
+		);
 		$updater->setContent( 'main', new PDFCreatorTemplate( '' ) );
 		foreach ( $templates as $slotKey => $template ) {
 			$content = file_get_contents( $template['file'] );
@@ -84,13 +86,6 @@ class AddDefaultPDFTemplates extends LoggedUpdateMaintenance {
 			$this->output( "failed. {$updater->getStatus()->getMessage()->text()}\n" );
 		}
 		return true;
-	}
-
-	/**
-	 * @return User
-	 */
-	private function getMaintenanceUser(): User {
-		return User::newSystemUser( 'MediaWiki default', [ 'steal' => true ] );
 	}
 }
 
