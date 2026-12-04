@@ -36,7 +36,7 @@ class UrlHelperTest extends \MediaWikiIntegrationTestCase {
 		}
 	}
 
-	public function provideUrls() {
+	public static function provideUrls() {
 		return [
 			'normal url' => [
 				'/wiki/Sandbox',

@@ -89,7 +89,7 @@ class FileResolverTest extends MediaWikiLangTestCase {
 	/**
 	 * @return array[]
 	 */
-	public function provideThumbScriptSrcs(): array {
+	public static function provideThumbScriptSrcs(): array {
 		return [
 			'relative thumb.php URL resolves file' => [
 				'/w/thumb.php?f=Example.jpg&width=300',
