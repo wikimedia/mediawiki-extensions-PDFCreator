@@ -13,5 +13,9 @@
 	"pdfcreator-help-table-column-param-key": "پیرامیٹر",
 	"pdfcreator-help-table-column-param-desc": "تفصیل",
 	"pdfcreator-template-edit-dlg-action-back": "پچھوں",
-	"pdfcreator-template-duplicate-dlg-action-copy": "نقل کرو"
+	"pdfcreator-template-duplicate-dlg-action-copy": "نقل کرو",
+	"pdfcreator-namespace-export-dialog-wiki": "ماخذ",
+	"pdfcreator-namespace-export-column-select": "چݨو",
+	"pdfcreator-namespace-export-column-source": "ماخذ",
+	"pdfcreator-namespace-export-state-completed": "مکمل تھی ڳیا"
 }
