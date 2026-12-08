@@ -1,0 +1,15 @@
+{
+	"@metadata": {
+		"authors": [
+			"Beta16"
+		]
+	},
+	"pdfcreator-namespace-export-empty-title": "Namespace vuoto",
+	"pdfcreator-namespace-export-column-actions": "Azioni",
+	"pdfcreator-namespace-export-state-running": "In esecuzione",
+	"pdfcreator-namespace-export-state-completed": "Completato",
+	"pdfcreator-namespace-export-state-partially-completed": "Parzialmente completato",
+	"pdfcreator-namespace-export-state-failed": "Non riuscito",
+	"pdfcreator-namespace-export-progress": "$1 di $2 {{PLURAL:$2|documento|documenti}}",
+	"pdfcreator-namespace-export-cancel-aria": "Annulla esportazione per $1"
+}
