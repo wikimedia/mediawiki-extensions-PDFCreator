@@ -90,6 +90,7 @@
 	"pdfcreator-template-edit-dlg-general-attachments-label": "Dovoli priloge",
 	"pdfcreator-template-edit-dlg-general-links-label": "Onemogoči povezave v PDF-ju",
 	"pdfcreator-template-edit-dlg-template-desc-label": "Opis predloge",
+	"pdfcreator-panel-templates-overview-column-edit-label": "Uredi",
 	"right-pdfcreator-export-namespaces": "Upravljanje PDF-izvozov imenskih prostorov",
 	"action-pdfcreator-export-namespaces": "upravljanje PDF-izvozov imenskih prostorov",
 	"pdfcreator-namespace-export-empty-title": "Prazen imenski prostor",
@@ -139,6 +140,5 @@
 	"pdfcreator-namespace-export-download-aria": "Prenesi $1 za $2",
 	"pdfcreator-namespace-export-confirm-cancel": "Želite preklicati ta imenski prstor? Aktivna PDF-operacija se bo končala pred začetkom veljavnosti preklica; drugi imenski prostori se bodo nadaljevali.",
 	"pdfcreator-namespace-export-confirm-delete": "Želite izbrisati arhiv in podatke o izvozu tega imenskega prostora? Če ne ostane noben drug imenski prostor, bosta odstranjena tudi zapiso izvozu in dnevnik. Tega ni mogoče razveljaviti.",
-	"pdfcreator-namespace-export-fallback-name": "Izvoz imenskega prostora",
-	"pdfcreator-panel-templates-overview-column-edit-label": "Uredi"
+	"pdfcreator-namespace-export-fallback-name": "Izvoz imenskega prostora"
 }
