@@ -94,5 +94,15 @@
 	"pdfcreator-template-edit-dlg-title-create": "PDF-Schabloun uleeën",
 	"pdfcreator-template-edit-dlg-general-page-heading-edit": "PDF-Schabloun änneren",
 	"pdfcreator-global-action-overview": "PDF-Schablounen",
-	"pdfcreator-export-action-text": "Als PDF exportéieren"
+	"pdfcreator-export-action-text": "Als PDF exportéieren",
+	"pdfcreator-namespace-export-empty-title": "Eidelen Nummraum",
+	"pdfcreator-namespace-export-redirect": "Dës Säit ass eng Viruleedung op $1.",
+	"pdfcreator-namespace-export-toolbar-new": "Neien Export",
+	"pdfcreator-namespace-export-dialog-start": "Export starten",
+	"pdfcreator-namespace-export-column-name": "Nummraum",
+	"pdfcreator-namespace-export-column-actions": "Aktiounen",
+	"pdfcreator-namespace-export-filter-name-label": "Nummraum",
+	"pdfcreator-namespace-export-state-cancelling": "Gëtt ofgebrach",
+	"pdfcreator-namespace-export-state-cancelled": "Ofgebrach",
+	"pdfcreator-namespace-export-progress": "$1 {{PLURAL:$2|vun $2 Dokument|vu(n) $2 Dokumenter}}"
 }
