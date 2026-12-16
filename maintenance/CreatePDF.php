@@ -10,6 +10,7 @@ use MediaWiki\Extension\PDFCreator\IExportMode;
 use MediaWiki\Extension\PDFCreator\ITargetResult;
 use MediaWiki\Extension\PDFCreator\Utility\ExportContext;
 use MediaWiki\Maintenance\Maintenance;
+use MediaWiki\Title\Title;
 
 $IP = dirname( __DIR__, 3 );
 
