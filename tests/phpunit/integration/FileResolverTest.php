@@ -2,7 +2,6 @@
 
 namespace MediaWiki\Extension\PDFCreator\Tests\Integration;
 
-use BlueSpice\CloudClient\PDFTemplatePlaceholderParams\Title;
 use DOMDocument;
 use DOMElement;
 use MediaWiki\Config\Config;
@@ -140,13 +139,6 @@ class FileResolverTest extends MediaWikiLangTestCase {
 			$imageMock = $this->getMockBuilder( File::class )
 				->disableOriginalConstructor()
 				->getMock();
-			$imageMock->method( 'getTitle' )->willReturnCallback( function () use ( $revId ) {
-				$titleMock = $this->getMockBuilder( Title::class )
-					->disableOriginalConstructor()
-					->getMock();
-				$titleMock->method( 'getLatestRevID' )->willReturn( $revId );
-				return $titleMock;
-			} );
 			$imageMock->method( 'getName' )->willReturn( $name );
 			$imageMock->method( 'getTimestamp' )->willReturn( $image['timestamp'] );
 			$imageMock->method( 'getSha1' )->willReturn( $image['sha1'] );
